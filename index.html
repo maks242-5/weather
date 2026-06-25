@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Головна — WeatherApp</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="main-container">
+        <h1>WeatherApp</h1>
+        <p>Дізнавайся точний та актуальний прогноз погоди у твоєму місті за допомогою нашого інтелектуального сервісу.</p>
+        
+        <div class="btn-group">
+            <a href="/login" class="btn">Увійти в акаунт</a>
+            <a href="/register" class="btn btn-secondary">Створити профіль</a>
+        </div>
+    </div>
+</body>
+</html>

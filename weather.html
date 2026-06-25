@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прогноз погоди — WeatherApp</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="weather-container">
+        <div class="header-box">
+            <span class="location-name">Київ, Україна</span>
+            <span class="status-badge">Актуально</span>
+        </div>
+
+        <div class="main-temp">
+            <div class="degree">+24°C</div>
+            <div class="weather-desc">Переважно сонячно</div>
+        </div>
+
+        <div class="info-grid">
+            <div class="grid-item">
+                <div class="grid-label">Вологість</div>
+                <div class="grid-value">62%</div>
+            </div>
+            <div class="grid-item">
+                <div class="grid-label">Вітер</div>
+                <div class="grid-value">4.2 м/с</div>
+            </div>
+            <div class="grid-item">
+                <div class="grid-label">Тиск</div>
+                <div class="grid-value">754 мм</div>
+            </div>
+        </div>
+
+        <form action="/weather" method="post" class="search-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="text" name="city" placeholder="Введіть назву міста..." required>
+            <button type="submit">Пошук</button>
+        </form>
+
+        <a href="/logout" class="logout-link">Вийти з акаунту</a>
+    </div>
+</body>
+</html>
